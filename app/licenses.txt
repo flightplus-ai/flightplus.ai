@@ -210,3 +210,11 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+Reading HEIC photos: libheif 1.23.7, packaged by libheif-js (https://github.com/catdad-experiments/libheif-js)
+Copyright Struktur AG and the libheif, libde265 and libheif-js authors. GNU Lesser General Public License, version 3.
+It is used unchanged, as a separate file (vendor/libheif/), and can be replaced with another build of the library.
+Full text: vendor/libheif/LICENSE.txt · Source: https://github.com/strukturag/libheif
+
+Time zones: @photostructure/tz-lookup 11.8.0. Public domain (CC0 1.0).
