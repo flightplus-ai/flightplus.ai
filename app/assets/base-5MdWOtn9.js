@@ -1,0 +1,1 @@
+var e=`/app/`,t=e=>/^https:\/\/firebasestorage\./.test(e)&&!/[?&]fpr=/.test(e)?e+(e.includes(`?`)?`&`:`?`)+`fpr=c`:e;export{t as n,e as t};
