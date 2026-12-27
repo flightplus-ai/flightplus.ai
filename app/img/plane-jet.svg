@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="-3.2 -3.2 70.4 70.4">
+<defs>
+<linearGradient id="wing" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0" stop-color="#fff"/>
+<stop offset="1" stop-color="#C9D3DF"/>
+</linearGradient>
+<linearGradient id="body" x1="0" x2="1">
+<stop offset="0" stop-color="#B9C5D3"/>
+<stop offset=".42" stop-color="#fff"/>
+<stop offset="1" stop-color="#A9B6C6"/>
+</linearGradient>
+<linearGradient id="glass" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0" stop-color="#4A6485"/>
+<stop offset="1" stop-color="#16243A"/>
+</linearGradient>
+</defs>
+<g stroke="#1B2433" stroke-opacity=".7" stroke-width=".9" stroke-linejoin="round">
+<path d="M34 21 L60.4 38.8 C61.4 39.6 61.8 40.6 61.8 41.8 V43.6 L34 36.6 Z" fill="url(#wing)"/>
+<path d="M30 21 L3.6 38.8 C2.6 39.6 2.2 40.6 2.2 41.8 V43.6 L30 36.6 Z" fill="url(#wing)"/>
+<path d="M33 48.4 L42.8 55 V58 L33 55.8 Z" fill="url(#wing)"/>
+<path d="M31 48.4 L21.2 55 V58 L31 55.8 Z" fill="url(#wing)"/>
+<rect x="43.6" y="24.6" width="4.4" height="8.6" rx="2.1" fill="url(#body)"/>
+<rect x="16" y="24.6" width="4.4" height="8.6" rx="2.1" fill="url(#body)"/>
+<path d="M32 3.6 C34.4 3.6 35.9 8 35.9 13 V41 C35.9 47 34 54 32 59.6 C30 54 28.1 47 28.1 41 V13 C28.1 8 29.6 3.6 32 3.6 Z" fill="url(#body)"/>
+</g>
+<path d="M29.7 9.4 C30.4 8 33.6 8 34.3 9.4 L34 11.4 C33 10.8 31 10.8 30 11.4 Z" fill="url(#glass)"/>
+<path d="M57 36.6 L60.4 38.8 C61.4 39.6 61.8 40.6 61.8 41.8 V43.6 L58.4 42.7 Z M7 36.6 L3.6 38.8 C2.6 39.6 2.2 40.6 2.2 41.8 V43.6 L5.6 42.7 Z" fill="#F2A93B"/>
+<path d="M32 45 L33.1 56.4 L32 59.6 L30.9 56.4 Z" fill="#F2A93B"/>
+</svg>
