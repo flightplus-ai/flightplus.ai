@@ -1296,12 +1296,15 @@
             '<text x="' + labelX + '" y="' + (plotH * 0.5 + 3) + '">' + num(Math.round(scaleMax / 2)) + tr("ft") + "</text>" +
             '<text x="' + labelX + '" y="' + (plotH * 0.925 + 3) + '">0</text></g>';
 
-        // X-axis: 6 evenly-spaced viewer-local HH:mm labels, first hugging
-        // the left edge, last the right (the app's device-local fallback).
+        // X-axis: 6 evenly-spaced HH:mm labels on the departure airport's
+        // clock (the viewer's own only when that is unknown), first hugging
+        // the left edge, last the right.
         function hhmm(sec) {
-            var d = new Date(sec * 1000);
+            var off = typeof a.originTimezoneOffset === "number" ? a.originTimezoneOffset : null;
+            var d = new Date((sec + (off || 0)) * 1000);
             function pad(n) { return (n < 10 ? "0" : "") + n; }
-            return pad(d.getHours()) + ":" + pad(d.getMinutes());
+            return off === null ? pad(d.getHours()) + ":" + pad(d.getMinutes()) :
+                pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes());
         }
         var xLabels = '<g ' + mono + ' font-size="8" font-weight="500" fill="rgba(255,255,255,0.45)">';
         for (var i = 0; i < 6; i++) {
@@ -1458,8 +1461,12 @@
             if (typeof p.groundSpeed === "number") row("◷", tr("speed"), num(Math.round(p.groundSpeed)) + tr("kts"));
         }
         if (p.timestamp) {
-            row("🕒", tr("dateRow"), new Date(p.timestamp).toLocaleString(LANG === "zh" ? "zh-Hans" : undefined,
-                {day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit"}));
+            // The clock where the flight departed, never the viewer's own.
+            var off = albumData && typeof albumData.originTimezoneOffset === "number" ? albumData.originTimezoneOffset : null;
+            var when = {day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit"};
+            if (off !== null) when.timeZone = "UTC";
+            row("🕒", tr("dateRow"), new Date(p.timestamp + (off || 0) * 1000)
+                .toLocaleString(LANG === "zh" ? "zh-Hans" : undefined, when));
         }
         if (!m.personal && typeof p.likes === "number") row("♥", tr("likes"), num(p.likes));
         if (rows.length) {
